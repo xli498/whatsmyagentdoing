@@ -69,6 +69,12 @@ async function main() {
           }
         }
       }
+    } else if (scenario === 'illegal-url') {
+      for (const url of ['http://%', 'http://[::1']) {
+        assert.equal((await request(url)).status, 400, url);
+        await ping();
+        await resource('/office.js', path.join(__dirname, '../../public/office.js'), 'text/javascript; charset=utf-8', 'no-store');
+      }
     } else {
       assert.equal(scenario, 'guards');
       for (const url of ['/assets/%', '/scenes/%']) {
