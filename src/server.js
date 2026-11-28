@@ -146,7 +146,9 @@ function createServer(watcher, opts, { onShutdown, onRestart } = {}) {
       res.writeHead(403).end();
       return;
     }
-    const url = new URL(req.url, 'http://localhost');
+    let url;
+    try { url = new URL(req.url, 'http://localhost'); }
+    catch { res.writeHead(400).end(); return; }
     if (STATIC[url.pathname]) {
       const [file, type] = STATIC[url.pathname];
       res.writeHead(200, { 'content-type': type, 'cache-control': 'no-store' });
